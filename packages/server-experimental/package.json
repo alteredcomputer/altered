@@ -13,7 +13,8 @@
 
     "dependencies": {
         "@altered/shared-experimental": "workspace:*",
-        "@orpc/server": "catalog:orpc"
+        "@orpc/server": "catalog:orpc",
+        "arktype": "catalog:"
     },
 
     "devDependencies": {

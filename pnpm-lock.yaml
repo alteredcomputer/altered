@@ -410,6 +410,9 @@ importers:
       '@orpc/server':
         specifier: catalog:orpc
         version: 2.0.0-beta.52
+      arktype:
+        specifier: 'catalog:'
+        version: 2.2.9
     devDependencies:
       '@altered/tooling':
         specifier: workspace:*
