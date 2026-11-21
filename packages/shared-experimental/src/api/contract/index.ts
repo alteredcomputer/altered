@@ -5,9 +5,11 @@ import type {
     InferRouterContractOutputs
 } from "@orpc/contract"
 import { systemApiContract } from "./system/index.ts"
+import { thoughtsApiContract } from "./thoughts/index.ts"
 
 const apiContract = {
-    system: systemApiContract
+    system: systemApiContract,
+    thoughts: thoughtsApiContract
 }
 
 type APIContract = typeof apiContract
