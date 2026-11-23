@@ -17,6 +17,7 @@
         "@altered/shared-experimental": "workspace:*",
         "@raycast/api": "catalog:raycast",
         "@tanstack/react-query": "catalog:tanstack-query",
+        "@tanstack/react-db": "catalog:tanstack-db",
         "react": "catalog:react"
     },
 

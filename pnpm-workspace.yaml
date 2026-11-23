@@ -24,6 +24,11 @@ catalogs:
         "@tanstack/query-core": 5.108.1
         "@tanstack/react-query": 5.108.1
 
+    tanstack-db:
+        "@tanstack/db": 1.0.0-rc.1.5
+        "@tanstack/query-db-collection": 1.5.2
+        "@tanstack/react-db": 1.0.0-rc.1.5
+
     react:
         "@types/react": 19.3.0
         react: 19.3.1

@@ -16,7 +16,9 @@
         "@orpc/client": "catalog:orpc",
         "@orpc/contract": "catalog:orpc",
         "@orpc/tanstack-query": "catalog:orpc",
-        "@tanstack/query-core": "catalog:tanstack-query"
+        "@tanstack/db": "catalog:tanstack-db",
+        "@tanstack/query-core": "catalog:tanstack-query",
+        "@tanstack/query-db-collection": "catalog:tanstack-db"
     },
 
     "devDependencies": {

@@ -50,6 +50,13 @@
             "title": "Hello",
             "subtitle": "ALTERED",
             "description": "Shows the first ALTERED thought."
+        },
+        {
+            "mode": "view",
+            "name": "view-thoughts",
+            "title": "View Thoughts",
+            "subtitle": "ALTERED",
+            "description": "View the thoughts in your ALTERED brain."
         }
     ],
 

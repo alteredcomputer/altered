@@ -234,6 +234,16 @@ catalogs:
     react:
       specifier: 19.3.1
       version: 19.3.1
+  tanstack-db:
+    '@tanstack/db':
+      specifier: 1.0.0-rc.1.5
+      version: 1.0.0-rc.1.5
+    '@tanstack/query-db-collection':
+      specifier: 1.5.2
+      version: 1.5.2
+    '@tanstack/react-db':
+      specifier: 1.0.0-rc.1.5
+      version: 1.0.0-rc.1.5
   tanstack-query:
     '@tanstack/query-core':
       specifier: 5.108.1
@@ -357,9 +367,15 @@ importers:
       '@orpc/tanstack-query':
         specifier: catalog:orpc
         version: 2.0.0-beta.52(@tanstack/query-core@5.108.1)
+      '@tanstack/db':
+        specifier: catalog:tanstack-db
+        version: 1.0.0-rc.1.5(typescript@7.0.2)
       '@tanstack/query-core':
         specifier: catalog:tanstack-query
         version: 5.108.1
+      '@tanstack/query-db-collection':
+        specifier: catalog:tanstack-db
+        version: 1.5.2(@tanstack/db@1.0.0-rc.1.5(typescript@7.0.2))(@tanstack/query-core@5.108.1)(typescript@7.0.2)
     devDependencies:
       '@altered/tooling':
         specifier: workspace:*
@@ -382,6 +398,9 @@ importers:
       '@raycast/api':
         specifier: catalog:raycast
         version: 2.12.1(patch_hash=2e2830ce7df0a18201c0b80911680532f26e4067d22af268eb24de61320a7fe9)(@types/node@26.6.5)(@types/react@19.3.0)(supports-color@8.1.1)
+      '@tanstack/react-db':
+        specifier: catalog:tanstack-db
+        version: 1.0.0-rc.1.5(react@19.3.1)(typescript@7.0.2)
       '@tanstack/react-query':
         specifier: catalog:tanstack-query
         version: 5.108.1(@types/react@19.3.0)(react@19.3.1)
@@ -977,8 +996,34 @@ packages:
   '@standard-server/shared@0.16.0':
     resolution: {integrity: sha512-biBTEcL1dbAOW8ou5DorzWNPmMZyXmu9CpxHd724RbrKvqo91fpzrJrS8QoyGUIr7hbgR8xHqejL6GYM6za6Dw==}
 
+  '@tanstack/db-ivm@1.0.0-rc.1.3':
+    resolution: {integrity: sha512-4LhRE/6nypOURscUzRyjqffaANVBK8TDv/011cLz79NMxNpZuNgjzwV3s9Z+Rb1d4je+ooRBfPt8hPmGp6dPMw==}
+    peerDependencies:
+      typescript: '>=4.7'
+
+  '@tanstack/db@1.0.0-rc.1.5':
+    resolution: {integrity: sha512-Cpbrc7e1ZcM5j+l/hltVB4IuA6P2i1Py7WRqUsbb0Whof/eylpEfJzx0wgw/2PiOF+s3wJlIXArmghe/zjZR/g==}
+    peerDependencies:
+      typescript: '>=4.7'
+
+  '@tanstack/pacer-lite@0.3.0':
+    resolution: {integrity: sha512-+YeHKWX5Zd1Irga2smwAolGtzOcf8VVYhM2QI5XEA5TN58iKKufTjhvrbTCEgLLglR1ynHMGVT/l4m5PkwOdaw==}
+    engines: {node: '>=20'}
+
   '@tanstack/query-core@5.108.1':
     resolution: {integrity: sha512-GBX6Xsc9E+9eVLLxuM7orQNbssQjpruOCbocBYwT78MjxOWT5I+CWdvEo0N+UM6+oCZEKxuSud1oFLvE3OEmIg==}
+
+  '@tanstack/query-db-collection@1.5.2':
+    resolution: {integrity: sha512-N1We6WDnLy5nGctQjtCihc6xBy3nbLMeLLDebouNY3dB01AcsRWh1Cop0/xeJ/47pm9J9+BFz3q9k1NzfAu7VQ==}
+    peerDependencies:
+      '@tanstack/db': ^1.0.0-rc.0
+      '@tanstack/query-core': ^5.90.15
+      typescript: '>=4.7'
+
+  '@tanstack/react-db@1.0.0-rc.1.5':
+    resolution: {integrity: sha512-6IDdNA8iNYtEAfbFkI/32gKC2INlV6b17CweaDpyfLdkQ+LyX/qWxDFBL6rKsS29crkAitepPkG3zXDHZpFBEw==}
+    peerDependencies:
+      react: '>=18.0.0'
 
   '@tanstack/react-query@5.108.1':
     resolution: {integrity: sha512-8/p7fpIdmUiKIukQ5ddAMUUSKC7Z8CcgUOBR2r3WqRvMg9Lzc4CXeoFchjfATKvqi23SyYFvesDdOULrvyunNg==}
@@ -1392,6 +1437,10 @@ packages:
 
   find-workspaces@0.3.1:
     resolution: {integrity: sha512-UDkGILGJSA1LN5Aa7McxCid4sqW3/e+UYsVwyxki3dDT0F8+ym0rAfnCkEfkL0rO7M+8/mvkim4t/s3IPHmg+w==}
+
+  fractional-indexing@3.4.0:
+    resolution: {integrity: sha512-8J3glhz2rrpKG6KmI7wmJo3zH1VjeOpN+vTJSw1fOyO+Viqq3zX6/5NGh6oaZB2qIAYdOYuu5Dz9xp4faOO0Pg==}
+    engines: {node: ^14.13.1 || >=16.0.0}
 
   fsevents@2.3.3:
     resolution: {integrity: sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==}
@@ -2480,7 +2529,35 @@ snapshots:
 
   '@standard-server/shared@0.16.0': {}
 
+  '@tanstack/db-ivm@1.0.0-rc.1.3(typescript@7.0.2)':
+    dependencies:
+      fractional-indexing: 3.4.0
+      typescript: 7.0.2
+
+  '@tanstack/db@1.0.0-rc.1.5(typescript@7.0.2)':
+    dependencies:
+      '@standard-schema/spec': 1.1.0
+      '@tanstack/db-ivm': 1.0.0-rc.1.3(typescript@7.0.2)
+      '@tanstack/pacer-lite': 0.3.0
+      typescript: 7.0.2
+
+  '@tanstack/pacer-lite@0.3.0': {}
+
   '@tanstack/query-core@5.108.1': {}
+
+  '@tanstack/query-db-collection@1.5.2(@tanstack/db@1.0.0-rc.1.5(typescript@7.0.2))(@tanstack/query-core@5.108.1)(typescript@7.0.2)':
+    dependencies:
+      '@standard-schema/spec': 1.1.0
+      '@tanstack/db': 1.0.0-rc.1.5(typescript@7.0.2)
+      '@tanstack/query-core': 5.108.1
+      typescript: 7.0.2
+
+  '@tanstack/react-db@1.0.0-rc.1.5(react@19.3.1)(typescript@7.0.2)':
+    dependencies:
+      '@tanstack/db': 1.0.0-rc.1.5(typescript@7.0.2)
+      react: 19.3.1
+    transitivePeerDependencies:
+      - typescript
 
   '@tanstack/react-query@5.108.1(@types/react@19.3.0)(react@19.3.1)':
     dependencies:
@@ -2844,6 +2921,8 @@ snapshots:
       fast-glob: 3.3.3
       pkg-types: 1.3.1
       yaml: 2.9.1
+
+  fractional-indexing@3.4.0: {}
 
   fsevents@2.3.3:
     optional: true
