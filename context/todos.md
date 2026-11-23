@@ -19,3 +19,7 @@
 - When releases start, solidify a versioning system.
 
 - We should further refine the server-side error boundary classification and logging, including beyond the RPC handler.
+
+- Refactor the "View Thoughts" actions (among other components) into peak form - perhaps a registry, or something less universalized.
+
+- Move most prop drilling to context providers.
