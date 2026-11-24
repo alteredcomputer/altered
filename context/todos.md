@@ -23,3 +23,5 @@
 - Refactor the "View Thoughts" actions (among other components) into peak form - perhaps a registry, or something less universalized.
 
 - Move most prop drilling to context providers.
+
+- Find a way to dynamically re-order the data in `useLiveInfiniteQuery`.
