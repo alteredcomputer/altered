@@ -218,11 +218,35 @@ const thoughtFixtureDrafts = [
     }
 ]
 
-const thoughtFixtures = thoughtFixtureDrafts.map((draft, index) => {
+const generatedFixtureCount = 80
+
+const generatedFixturesStartAt = Date.parse("2026-10-01T14:00:00.000Z")
+
+const generatedFixturesBatchSize = 4
+
+const generatedThoughtFixtureDrafts = Array.from(
+    { length: generatedFixtureCount },
+
+    (_, index) => ({
+        alias: `Filler thought ${index + 1}`,
+        content: `An older thought for paging through lists (${index + 1} of ${generatedFixtureCount}).`,
+
+        createdAt: new Date(
+            generatedFixturesStartAt +
+                Math.floor(index / generatedFixturesBatchSize) * 1000 * 60 * 60
+        ).toISOString()
+    })
+)
+
+const thoughtFixtures = [
+    ...generatedThoughtFixtureDrafts,
+
+    ...thoughtFixtureDrafts
+].map((draft, index) => {
     const createdAt = new Date(draft.createdAt)
 
     return alteredThoughtSchema.assert({
-        id: `fixture-${String(index + 1).padStart(2, "0")}`,
+        id: `fixture-${String(index + 1).padStart(3, "0")}`,
 
         alias: draft.alias,
         content: draft.content,
