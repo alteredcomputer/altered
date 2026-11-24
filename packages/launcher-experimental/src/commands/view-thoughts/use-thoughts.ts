@@ -1,7 +1,7 @@
 import {
-    thoughtsCollection,
+    thoughtsLocalDatabaseQueryTable,
     thoughtsQueryKeyPrefix
-} from "@altered/client-experimental/data/thoughts/collection.ts"
+} from "@altered/client-experimental/data/storage/db-local/tables/thoughts.ts"
 import { launcherListPageSize } from "@altered/shared-experimental/config/pagination.ts"
 import { useLiveInfiniteQuery } from "@tanstack/react-db"
 import { useQueryClient } from "@tanstack/react-query"
@@ -24,7 +24,7 @@ function useThoughts() {
     } = useLiveInfiniteQuery(
         query =>
             query
-                .from({ thought: thoughtsCollection })
+                .from({ thought: thoughtsLocalDatabaseQueryTable })
                 .orderBy(({ thought }) => thought.createdAt, "desc")
                 .orderBy(({ thought }) => thought.id, {
                     direction: "desc",

@@ -25,3 +25,5 @@
 - Move most prop drilling to context providers.
 
 - Find a way to dynamically re-order the data in `useLiveInfiniteQuery`.
+
+- In `localDatabaseQueryOptionsToApiQueryOptions`, use `target.endpoint` and `target.method` (or somehow infer and match the procedure) to map the local database query options to their corresponding API query options for use within a more universalized function.
