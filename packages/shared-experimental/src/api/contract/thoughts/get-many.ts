@@ -57,5 +57,6 @@ type ThoughtsSort = typeof thoughtsSortSchema.infer
 export {
     type ThoughtsFilterCondition,
     type ThoughtsSort,
+    thoughtsFilterConditionSchema,
     thoughtsGetManyApiContractProcedure
 }

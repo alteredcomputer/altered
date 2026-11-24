@@ -27,9 +27,9 @@ function matchesThoughtsFilterCondition({
             thought.createdAt.getTime() - condition.value.getTime()
         )
 
-    return condition.operator === "in"
-        ? condition.value.includes(thought.id)
-        : thought.id === condition.value
+    if (condition.operator === "in") return condition.value.includes(thought.id)
+
+    return thought.id === condition.value
 }
 
 function compareIds(first: string, second: string): number {
