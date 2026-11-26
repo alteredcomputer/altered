@@ -12,8 +12,7 @@
 
 ## Knowledge
 
-- Review core directives on their designated schedule:
-    - [Daily](context/structured/campaign-experimental/directives/daily.md).
+### [Daily Directives](context/structured/campaign-experimental/directives/daily.md)
 
 # Code
     
