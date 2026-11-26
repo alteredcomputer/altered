@@ -10,4 +10,11 @@
 
 # Getting Started
 
-- Read the [TODOs](context/todos.md).
+## Knowledge
+
+- Review core directives on their designated schedule:
+    - [Daily](context/structured/campaign-experimental/directives/daily.md).
+
+# Code
+    
+- Read the [TODOs](context/structured/repo-experimental/todos.md).
