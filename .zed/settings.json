@@ -15,11 +15,11 @@
                         "importModuleSpecifierEnding": "js",
 
                         "quoteStyle": "double"
-                    }
-                },
+                    },
 
-                "format": {
-                    "semicolons": "remove"
+                    "format": {
+                        "semicolons": "remove"
+                    }
                 }
             }
         },
