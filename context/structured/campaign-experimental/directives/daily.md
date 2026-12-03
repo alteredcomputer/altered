@@ -12,7 +12,7 @@
 
 - Eliminate Noise Around Decisions: If it will benefit you, **do it.** Stop letting dopamine & distractions steal your potential.
 
-- Do It All: There will always be a version of you that doesn't want to do it. But there's also a version of you that **will**. 
+- Do It All: There will always be a version of you that doesn't want to do it. But there's also a version of you that **will**.
 
 - Average is the Enemy: Be different, avoid mediocrity. Do what they won't.
 
@@ -24,7 +24,7 @@
 
 - Explicitly Write Down Focus Allocations: Minimally declaring compartmentalized task blocks on paper really helps with awareness on how we're spending our time.
 
-- Tidy Workspace at EOD: It helps with focus, and sets the standard (creating a butterfly-effect in your work and personal life). 
+- Tidy Workspace at EOD: It helps with focus, and sets the standard (creating a butterfly-effect in your work and personal life).
 
 3. Alignment
 

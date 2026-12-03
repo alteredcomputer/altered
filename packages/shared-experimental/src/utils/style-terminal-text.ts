@@ -1,4 +1,5 @@
-import { type InspectColor, styleText } from "node:util"
+import type { InspectColor } from "node:util"
+import { styleText } from "node:util"
 import { terminalTextAccentStyle } from "../config/tmp.ts"
 
 type TerminalTextStyle = InspectColor
