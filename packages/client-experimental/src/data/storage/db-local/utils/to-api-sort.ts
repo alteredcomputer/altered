@@ -4,11 +4,13 @@ import type { ParsedOrderBy } from "@tanstack/db"
 /**
  * @remarks Incorrectly mapped ID sort conditions. Currently, the server always sorts IDs in the same direction.
  */
-const tmp_stringifiedLocalDatabaseSortsToApiSortMap: Record<string, ThoughtsSort> =
-    {
-        "createdAt desc, id desc": { field: "createdAt", direction: "desc" },
-        "createdAt asc, id asc": { field: "createdAt", direction: "asc" }
-    }
+const tmp_stringifiedLocalDatabaseSortsToApiSortMap: Record<
+    string,
+    ThoughtsSort
+> = {
+    "createdAt desc, id desc": { field: "createdAt", direction: "desc" },
+    "createdAt asc, id asc": { field: "createdAt", direction: "asc" }
+}
 
 function localDatabaseSortToApiSort(
     localDatabaseSorts: ParsedOrderBy[],
