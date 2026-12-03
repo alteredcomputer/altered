@@ -12,7 +12,7 @@ import { localDatabaseQueryOptionsToApiQueryOptions } from "../utils/to-api-quer
 
 const thoughtsQueryKeyPrefix = ["thoughts"] as const
 
-const thoughtsLocalDatabaseQueryTable = collectionOptions(
+const thoughtsLocalDatabaseTable = collectionOptions(
     "thoughts",
 
     client => {
@@ -93,4 +93,4 @@ const thoughtsLocalDatabaseQueryTable = collectionOptions(
     }
 )
 
-export { thoughtsLocalDatabaseQueryTable, thoughtsQueryKeyPrefix }
+export { thoughtsLocalDatabaseTable, thoughtsQueryKeyPrefix }
