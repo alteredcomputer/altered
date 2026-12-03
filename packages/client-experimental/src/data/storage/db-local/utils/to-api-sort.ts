@@ -1,6 +1,15 @@
 import type { ThoughtsSort } from "@altered/shared-experimental/api/contract/thoughts/get-many.ts"
 import type { ParsedOrderBy } from "@tanstack/db"
 
+/**
+ * @remarks Incorrectly mapped ID sort conditions. Currently, the server always sorts IDs in the same direction.
+ */
+const tmp_stringifiedLocalDatabaseSortsToApiSortMap: Record<string, ThoughtsSort> =
+    {
+        "createdAt desc, id desc": { field: "createdAt", direction: "desc" },
+        "createdAt asc, id asc": { field: "createdAt", direction: "asc" }
+    }
+
 function localDatabaseSortToApiSort(
     localDatabaseSorts: ParsedOrderBy[],
 
@@ -16,24 +25,26 @@ function localDatabaseSortToApiSort(
 
     if (localDatabaseSorts.length === 0) return null
 
-    const [primarySort, tieBreakerSort] = localDatabaseSorts
+    const stringifiedLocalDatabaseSorts = localDatabaseSorts
+        .map(sort => `${sort.field.join(".")} ${sort.direction}`)
+        .join(", ")
 
-    //  Start of non-understood logic.
+    const apiSort =
+        tmp_stringifiedLocalDatabaseSortsToApiSortMap[
+            stringifiedLocalDatabaseSorts
+        ] ?? null
 
-    const isSupportedOrder =
-        localDatabaseSorts.length === 2 &&
-        primarySort?.field.join(".") === "createdAt" &&
-        tieBreakerSort?.field.join(".") === "id" &&
-        primarySort.direction === tieBreakerSort.direction
-
-    if (!(isSupportedOrder && primarySort))
+    if (!apiSort)
         throw new Error(
-            `Thoughts can only be ordered by \`createdAt\`, then \`id\` in the same direction. Requested: ${localDatabaseSorts.map(sort => `${sort.field.join(".")} ${sort.direction}`).join(", ")}.`
+            `Unsupported conversion of local database sort '${stringifiedLocalDatabaseSorts}' to API sort.`,
+            {
+                cause: {
+                    sorts: localDatabaseSorts
+                }
+            }
         )
 
-    return { field: "createdAt", direction: primarySort.direction }
-
-    //  End of non-understood logic.
+    return apiSort
 }
 
 export { localDatabaseSortToApiSort }
