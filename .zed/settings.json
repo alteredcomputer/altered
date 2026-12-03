@@ -1,0 +1,77 @@
+{
+    "tab_size": 4,
+    "hard_tabs": false,
+    "preferred_line_length": 80,
+    "ensure_final_newline_on_save": true,
+    "remove_trailing_whitespace_on_save": true,
+
+    "lsp": {
+        "typescript-ls": {
+            "settings": {
+                "package_version": "7.0.2",
+
+                "typescript": {
+                    "preferences": {
+                        "importModuleSpecifierEnding": "js",
+
+                        "quoteStyle": "double"
+                    }
+                },
+
+                "format": {
+                    "semicolons": "remove"
+                }
+            }
+        },
+
+        "biome": {
+            "settings": {
+                "require_config_file": true
+            }
+        }
+    },
+
+    "format_on_save": "on",
+
+    "code_actions_on_format": {
+        "source.organizeImports.biome": true
+    },
+
+    "languages": {
+        "CSS": { "formatter": { "language_server": { "name": "biome" } } },
+        "HTML": { "formatter": { "language_server": { "name": "biome" } } },
+        "JSON": { "formatter": { "language_server": { "name": "biome" } } },
+        "JSONC": { "formatter": { "language_server": { "name": "biome" } } },
+        "JavaScript": {
+            "language_servers": [
+                "typescript-ls",
+                "!vtsls",
+                "!typescript-language-server",
+                "..."
+            ],
+
+            "formatter": { "language_server": { "name": "biome" } }
+        },
+        "TSX": {
+            "language_servers": [
+                "typescript-ls",
+                "!vtsls",
+                "!typescript-language-server",
+                "..."
+            ],
+
+            "formatter": { "language_server": { "name": "biome" } }
+        },
+        "TypeScript": {
+            "language_servers": [
+                "typescript-ls",
+                "!vtsls",
+                "!typescript-language-server",
+                "..."
+            ],
+
+            "formatter": { "language_server": { "name": "biome" } }
+        },
+        "YAML": { "formatter": { "language_server": { "name": "biome" } } }
+    }
+}
